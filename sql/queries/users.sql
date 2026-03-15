@@ -1,0 +1,24 @@
+-- name: CreateUser :one
+INSERT INTO users (id, created_at, updated_at, name)
+VALUES (
+    $1,
+    $2,
+    $3,
+    $4
+)
+RETURNING *;
+
+
+-- name: GetUser :one
+SELECT id, created_at, updated_at, name
+FROM users
+WHERE name = $1;
+
+-- name: ResetUsers :exec
+DELETE FROM users;
+
+-- name: GetUserName :many
+SELECT name FROM users;
+
+-- name: GetCurrentUserId :one
+SELECT id FROM users WHERE name = $1;
